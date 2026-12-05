@@ -291,8 +291,8 @@ public final class ModalContainer extends JComponent implements ModalController 
      * layer, so this is also where the owner is in its area
      */
     private Rectangle getAnchor() {
-        Rectangle ownerArea = owner instanceof JComponent
-                ? ((JComponent) owner).getVisibleRect()
+        Rectangle ownerArea = owner instanceof JComponent c
+                ? c.getVisibleRect()
                 : new Rectangle(0, 0, owner.getWidth(), owner.getHeight());
         return SwingUtilities.convertRectangle(owner, ownerArea, root.getLayer());
     }
@@ -548,8 +548,8 @@ public final class ModalContainer extends JComponent implements ModalController 
 
     private static void invalidateTree(Component component) {
         component.invalidate();
-        if (component instanceof Container) {
-            for (Component child : ((Container) component).getComponents()) {
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) {
                 invalidateTree(child);
             }
         }
@@ -868,8 +868,7 @@ public final class ModalContainer extends JComponent implements ModalController 
         if (!component.isShowing() || !component.isEnabled()) {
             return false;
         }
-        if (component instanceof JComponent) {
-            JComponent c = (JComponent) component;
+        if (component instanceof JComponent c) {
             InputMap inputMap = c.getInputMap(WHEN_IN_FOCUSED_WINDOW);
             Object key = inputMap.get(ks);
             Action action = key != null ? c.getActionMap().get(key) : null;
@@ -877,8 +876,8 @@ public final class ModalContainer extends JComponent implements ModalController 
                 return true;
             }
         }
-        if (component instanceof Container) {
-            for (Component child : ((Container) component).getComponents()) {
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) {
                 if (processWindowKeyBinding(child, ks, e)) {
                     return true;
                 }

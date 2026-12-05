@@ -45,10 +45,10 @@ public final class ModalManager {
         // relative to the window, or next to it, is the same as not relative
         boolean relative = copy.isRelativeToOwner() || copy.getAnchorSide() != null;
         Component relativeOwner = relative && owner != window ? owner : null;
-        while (window instanceof ModalWindow) {
+        while (window instanceof ModalWindow modalWindow) {
             // the owner is in a modal that has a window of its own. That window is not the window of the user,
             // and a layer of the window of the user is behind it
-            window = getWindow(((ModalWindow) window).getOwner());
+            window = getWindow(modalWindow.getOwner());
             copy.setSurface(Surface.WINDOW);
         }
         ModalRoot root = ModalRoot.of(window);
@@ -107,8 +107,8 @@ public final class ModalManager {
 
     private static RootPaneContainer getWindow(Component owner) {
         for (Component component = owner; component != null; component = component.getParent()) {
-            if (component instanceof RootPaneContainer) {
-                return (RootPaneContainer) component;
+            if (component instanceof RootPaneContainer container) {
+                return container;
             }
         }
         throw new IllegalArgumentException("owner must be in a window");

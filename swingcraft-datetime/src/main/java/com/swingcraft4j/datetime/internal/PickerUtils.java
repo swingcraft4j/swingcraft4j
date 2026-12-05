@@ -76,8 +76,7 @@ final class PickerUtils {
         double y = shape.getY() + amount;
         double width = shape.getWidth() - amount * 2;
         double height = shape.getHeight() - amount * 2;
-        if (shape instanceof RoundRectangle2D) {
-            RoundRectangle2D round = (RoundRectangle2D) shape;
+        if (shape instanceof RoundRectangle2D round) {
             return new RoundRectangle2D.Double(x, y, width, height,
                     Math.max(round.getArcWidth() - amount * 2, 0), Math.max(round.getArcHeight() - amount * 2, 0));
         }

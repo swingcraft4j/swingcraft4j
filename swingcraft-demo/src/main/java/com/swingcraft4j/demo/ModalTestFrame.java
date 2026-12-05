@@ -73,14 +73,11 @@ public class ModalTestFrame extends JFrame {
     // start and end are along the side: the edges from leading to trailing, or from top to bottom
     private Location getAlign(Location side) {
         boolean horizontal = side == Location.TOP || side == Location.BOTTOM || side == Location.CENTER;
-        switch (align.getValue()) {
-            case 0:
-                return horizontal ? Location.LEADING : Location.TOP;
-            case 2:
-                return horizontal ? Location.TRAILING : Location.BOTTOM;
-            default:
-                return Location.CENTER;
-        }
+        return switch (align.getValue()) {
+            case 0 -> horizontal ? Location.LEADING : Location.TOP;
+            case 2 -> horizontal ? Location.TRAILING : Location.BOTTOM;
+            default -> Location.CENTER;
+        };
     }
 
     private void showModal(Component owner, String name, ModalOption option) {

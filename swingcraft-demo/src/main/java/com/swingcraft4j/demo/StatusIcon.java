@@ -40,7 +40,7 @@ class StatusIcon implements Icon {
             g2.setStroke(new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             Path2D path = new Path2D.Float();
             switch (type) {
-                case JAVA:
+                case JAVA -> {
                     // the steam
                     path.moveTo(5.5f, 5.5f);
                     path.curveTo(4.3f, 4.2f, 6.7f, 2.8f, 5.5f, 1.5f);
@@ -63,16 +63,16 @@ class StatusIcon implements Icon {
                     path.moveTo(2.5f, 14.75f);
                     path.lineTo(11.5f, 14.75f);
                     g2.setColor(JAVA_CUP);
-                    break;
-                case OS:
+                }
+                case OS -> {
                     // a screen on its stand
                     g2.draw(new RoundRectangle2D.Float(1.5f, 2.5f, 13, 9, 2, 2));
                     path.moveTo(8, 11.5f);
                     path.lineTo(8, 14);
                     path.moveTo(5, 14);
                     path.lineTo(11, 14);
-                    break;
-                default:
+                }
+                default -> {
                     // a tag
                     g2.fill(new Ellipse2D.Float(4.5f, 4.5f, 2, 2));
                     path.moveTo(2.5f, 2.5f);
@@ -81,7 +81,7 @@ class StatusIcon implements Icon {
                     path.lineTo(8, 13.5f);
                     path.lineTo(2.5f, 8);
                     path.closePath();
-                    break;
+                }
             }
             g2.draw(path);
         } finally {

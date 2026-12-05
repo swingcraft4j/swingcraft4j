@@ -26,16 +26,12 @@ abstract class ToastArranger {
     private static final float HORIZONTAL_DISTANCE = 0.7f;
 
     static ToastArranger of(ToastLayoutType layoutType) {
-        switch (layoutType) {
-            case STACK:
-                return STACK;
-            case REPLACE:
-                return REPLACE;
-            case BANNER:
-                return BANNER;
-            default:
-                return LIST;
-        }
+        return switch (layoutType) {
+            case STACK -> STACK;
+            case REPLACE -> REPLACE;
+            case BANNER -> BANNER;
+            default -> LIST;
+        };
     }
 
     /**
@@ -99,18 +95,13 @@ abstract class ToastArranger {
             }
         }
         float distance = 1f - toast.getProgress();
-        switch (direction) {
-            case TOP_TO_BOTTOM:
-                return new Point(0, -Math.round(size.height * distance));
-            case BOTTOM_TO_TOP:
-                return new Point(0, Math.round(size.height * distance));
-            case LEADING_TO_TRAILING:
-                return new Point(Math.round(size.width * HORIZONTAL_DISTANCE * distance) * (leftToRight ? -1 : 1), 0);
-            case TRAILING_TO_LEADING:
-                return new Point(Math.round(size.width * HORIZONTAL_DISTANCE * distance) * (leftToRight ? 1 : -1), 0);
-            default:
-                return new Point();
-        }
+        return switch (direction) {
+            case TOP_TO_BOTTOM -> new Point(0, -Math.round(size.height * distance));
+            case BOTTOM_TO_TOP -> new Point(0, Math.round(size.height * distance));
+            case LEADING_TO_TRAILING -> new Point(Math.round(size.width * HORIZONTAL_DISTANCE * distance) * (leftToRight ? -1 : 1), 0);
+            case TRAILING_TO_LEADING -> new Point(Math.round(size.width * HORIZONTAL_DISTANCE * distance) * (leftToRight ? 1 : -1), 0);
+            default -> new Point();
+        };
     }
 
     /**

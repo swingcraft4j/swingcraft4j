@@ -118,39 +118,25 @@ public final class CalendarPanel extends JPanel {
         boolean leftToRight = getComponentOrientation().isLeftToRight();
         int next = leftToRight ? 1 : -1;
         switch (code) {
-            case KeyEvent.VK_LEFT:
-                moveCursor(-next, 0, 0);
-                return true;
-            case KeyEvent.VK_RIGHT:
-                moveCursor(next, 0, 0);
-                return true;
-            case KeyEvent.VK_UP:
-                moveCursor(0, -1, 0);
-                return true;
-            case KeyEvent.VK_DOWN:
-                moveCursor(0, 1, 0);
-                return true;
-            case KeyEvent.VK_PAGE_UP:
-                moveCursor(0, 0, shift ? -12 : -1);
-                return true;
-            case KeyEvent.VK_PAGE_DOWN:
-                moveCursor(0, 0, shift ? 12 : 1);
-                return true;
-            case KeyEvent.VK_HOME:
-            case KeyEvent.VK_END:
-                if (view == View.DAY) {
-                    LocalDate date = getCursorDate();
-                    setCursorDate(date.withDayOfMonth(code == KeyEvent.VK_HOME ? 1 : date.lengthOfMonth()));
-                    return true;
+            case KeyEvent.VK_LEFT -> moveCursor(-next, 0, 0);
+            case KeyEvent.VK_RIGHT -> moveCursor(next, 0, 0);
+            case KeyEvent.VK_UP -> moveCursor(0, -1, 0);
+            case KeyEvent.VK_DOWN -> moveCursor(0, 1, 0);
+            case KeyEvent.VK_PAGE_UP -> moveCursor(0, 0, shift ? -12 : -1);
+            case KeyEvent.VK_PAGE_DOWN -> moveCursor(0, 0, shift ? 12 : 1);
+            case KeyEvent.VK_HOME, KeyEvent.VK_END -> {
+                if (view != View.DAY) {
+                    return false;
                 }
+                LocalDate date = getCursorDate();
+                setCursorDate(date.withDayOfMonth(code == KeyEvent.VK_HOME ? 1 : date.lengthOfMonth()));
+            }
+            case KeyEvent.VK_ENTER, KeyEvent.VK_SPACE -> selectCursor();
+            default -> {
                 return false;
-            case KeyEvent.VK_ENTER:
-            case KeyEvent.VK_SPACE:
-                selectCursor();
-                return true;
-            default:
-                return false;
+            }
         }
+        return true;
     }
 
     /**

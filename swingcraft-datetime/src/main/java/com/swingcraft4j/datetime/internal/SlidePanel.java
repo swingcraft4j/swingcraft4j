@@ -109,20 +109,19 @@ final class SlidePanel extends JPanel {
         int x = 0;
         int y = 0;
         switch (direction) {
-            case FORWARD:
-            case BACKWARD:
+            case FORWARD, BACKWARD -> {
                 boolean fromRight = (direction == Direction.FORWARD) == getComponentOrientation().isLeftToRight();
                 x = Math.round(width * (1 - progress)) * (fromRight ? 1 : -1);
                 previous.setBounds(x - (fromRight ? width : -width), 0, width, height);
-                break;
-            case DOWN:
+            }
+            case DOWN -> {
                 y = -Math.round(height * (1 - progress));
                 previous.setBounds(0, y + height, width, height);
-                break;
-            default:
+            }
+            default -> {
                 y = Math.round(height * (1 - progress));
                 previous.setBounds(0, y - height, width, height);
-                break;
+            }
         }
         current.setBounds(x, y, width, height);
     }

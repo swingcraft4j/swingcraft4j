@@ -117,8 +117,8 @@ final class ModalWindow extends JWindow implements ModalHost {
      * Only that component is painted: painting the whole owner window makes the animation of the modal wait.
      */
     private void focusOwnerChanged(Object oldOwner, Object newOwner) {
-        if (newOwner instanceof Component && SwingUtilities.isDescendingFrom((Component) newOwner, this)) {
-            Component previous = oldOwner instanceof Component ? (Component) oldOwner : getOwner().getMostRecentFocusOwner();
+        if (newOwner instanceof Component owner && SwingUtilities.isDescendingFrom(owner, this)) {
+            Component previous = oldOwner instanceof Component old ? old : getOwner().getMostRecentFocusOwner();
             if (previous != null && !SwingUtilities.isDescendingFrom(previous, this)) {
                 previous.repaint();
             }

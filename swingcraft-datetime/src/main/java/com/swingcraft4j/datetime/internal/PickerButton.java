@@ -199,6 +199,6 @@ final class PickerButton extends JButton {
 
     private static int getButtonArc() {
         Object arc = UIManager.get("Button.arc");
-        return arc instanceof Integer ? (Integer) arc : 6;
+        return arc instanceof Integer value ? value : 6;
     }
 }

@@ -90,15 +90,8 @@ public final class DatePreset {
      * @return today, yesterday, the last 7 and the last 30 days, this month, the last month and the last year
      */
     public static List<DatePreset> defaults() {
-        List<DatePreset> presets = new ArrayList<>();
-        presets.add(today());
-        presets.add(yesterday());
-        presets.add(lastDays(7));
-        presets.add(lastDays(30));
-        presets.add(thisMonth());
-        presets.add(lastMonth());
-        presets.add(lastYear());
-        return presets;
+        // a list that can be changed, the user can add own presets to it
+        return new ArrayList<>(List.of(today(), yesterday(), lastDays(7), lastDays(30), thisMonth(), lastMonth(), lastYear()));
     }
 
     private static DateRange range(LocalDate from, LocalDate to) {

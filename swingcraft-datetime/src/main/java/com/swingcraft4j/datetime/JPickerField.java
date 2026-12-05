@@ -369,18 +369,18 @@ public abstract class JPickerField<T> extends JTextField {
         PickerIcon.Type icon = null;
         if (validationResult != null) {
             switch (validationResult.getSeverity()) {
-                case ERROR:
+                case ERROR -> {
                     outline = FlatClientProperties.OUTLINE_ERROR;
                     icon = PickerIcon.Type.ERROR;
-                    break;
-                case WARNING:
+                }
+                case WARNING -> {
                     outline = FlatClientProperties.OUTLINE_WARNING;
                     icon = PickerIcon.Type.WARNING;
-                    break;
-                default:
+                }
+                default -> {
                     outline = FlatClientProperties.OUTLINE_SUCCESS;
                     icon = PickerIcon.Type.SUCCESS;
-                    break;
+                }
             }
         } else if (input == null && editor.isComplete()) {
             // every segment has a value, but together they are no value: the 31 of a month with 30 days
@@ -585,34 +585,28 @@ public abstract class JPickerField<T> extends JTextField {
                 }
                 boolean leftToRight = getComponentOrientation().isLeftToRight();
                 switch (code) {
-                    case KeyEvent.VK_LEFT:
-                    case KeyEvent.VK_RIGHT:
+                    case KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT -> {
                         if ((code == KeyEvent.VK_RIGHT) == leftToRight) {
                             editor.selectNext();
                         } else {
                             editor.selectPrevious();
                         }
-                        break;
-                    case KeyEvent.VK_HOME:
-                        editor.selectFirst();
-                        break;
-                    case KeyEvent.VK_END:
-                        editor.selectLast();
-                        break;
-                    case KeyEvent.VK_UP:
-                    case KeyEvent.VK_DOWN:
+                    }
+                    case KeyEvent.VK_HOME -> editor.selectFirst();
+                    case KeyEvent.VK_END -> editor.selectLast();
+                    case KeyEvent.VK_UP, KeyEvent.VK_DOWN -> {
                         if (isEditable()) {
                             editor.adjust(code == KeyEvent.VK_UP ? 1 : -1);
                         }
-                        break;
-                    case KeyEvent.VK_BACK_SPACE:
-                    case KeyEvent.VK_DELETE:
+                    }
+                    case KeyEvent.VK_BACK_SPACE, KeyEvent.VK_DELETE -> {
                         if (isEditable()) {
                             editor.delete(code == KeyEvent.VK_BACK_SPACE);
                         }
-                        break;
-                    default:
+                    }
+                    default -> {
                         return;
+                    }
                 }
                 e.consume();
             }

@@ -150,10 +150,7 @@ final class Segment {
      * @return the digits of the value, with zeros in front to the length of the pattern
      */
     String getNumberText() {
-        StringBuilder text = new StringBuilder(String.valueOf(getNumber()));
-        while (text.length() < pattern.length()) {
-            text.insert(0, '0');
-        }
-        return text.toString();
+        String text = String.valueOf(getNumber());
+        return "0".repeat(Math.max(pattern.length() - text.length(), 0)) + text;
     }
 }

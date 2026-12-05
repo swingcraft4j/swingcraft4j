@@ -160,25 +160,20 @@ public class SimpleModal extends Modal {
     }
 
     private static Button[] getButtons(OptionType optionType) {
-        switch (optionType) {
-            case CLOSE:
-                return new Button[]{new Button("Close", CLOSE_OPTION)};
-            case OK_CANCEL:
-                return new Button[]{
-                        new Button(getText("OptionPane.okButtonText", "OK"), OK_OPTION, true),
-                        new Button(getText("OptionPane.cancelButtonText", "Cancel"), CANCEL_OPTION)};
-            case YES_NO:
-                return new Button[]{
-                        new Button(getText("OptionPane.yesButtonText", "Yes"), YES_OPTION, true),
-                        new Button(getText("OptionPane.noButtonText", "No"), NO_OPTION)};
-            case YES_NO_CANCEL:
-                return new Button[]{
-                        new Button(getText("OptionPane.yesButtonText", "Yes"), YES_OPTION, true),
-                        new Button(getText("OptionPane.noButtonText", "No"), NO_OPTION),
-                        new Button(getText("OptionPane.cancelButtonText", "Cancel"), CANCEL_OPTION)};
-            default:
-                return null;
-        }
+        return switch (optionType) {
+            case CLOSE -> new Button[]{new Button("Close", CLOSE_OPTION)};
+            case OK_CANCEL -> new Button[]{
+                    new Button(getText("OptionPane.okButtonText", "OK"), OK_OPTION, true),
+                    new Button(getText("OptionPane.cancelButtonText", "Cancel"), CANCEL_OPTION)};
+            case YES_NO -> new Button[]{
+                    new Button(getText("OptionPane.yesButtonText", "Yes"), YES_OPTION, true),
+                    new Button(getText("OptionPane.noButtonText", "No"), NO_OPTION)};
+            case YES_NO_CANCEL -> new Button[]{
+                    new Button(getText("OptionPane.yesButtonText", "Yes"), YES_OPTION, true),
+                    new Button(getText("OptionPane.noButtonText", "No"), NO_OPTION),
+                    new Button(getText("OptionPane.cancelButtonText", "Cancel"), CANCEL_OPTION)};
+            default -> null;
+        };
     }
 
     // the same localized text as JOptionPane

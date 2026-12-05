@@ -85,8 +85,8 @@ public final class ToastManager {
      * @return the toast the component is in, or null
      */
     public static ToastController find(Component component) {
-        if (component instanceof ToastPanel) {
-            return (ToastPanel) component;
+        if (component instanceof ToastPanel toast) {
+            return toast;
         }
         return (ToastPanel) SwingUtilities.getAncestorOfClass(ToastPanel.class, component);
     }
@@ -142,8 +142,8 @@ public final class ToastManager {
 
     private static RootPaneContainer getWindow(Component owner) {
         for (Component component = owner; component != null; component = component.getParent()) {
-            if (component instanceof RootPaneContainer) {
-                return (RootPaneContainer) component;
+            if (component instanceof RootPaneContainer container) {
+                return container;
             }
         }
         throw new IllegalArgumentException("owner must be in a window");
