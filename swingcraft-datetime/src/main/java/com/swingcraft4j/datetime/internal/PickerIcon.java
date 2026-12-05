@@ -37,23 +37,11 @@ public final class PickerIcon implements Icon {
             g2.setStroke(new BasicStroke(type == Type.BACK || type == Type.FORWARD ? 1.4f : 1.1f,
                     BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             switch (type) {
-                case CALENDAR:
-                    paintCalendar(g2);
-                    break;
-                case CLOCK:
-                    paintClock(g2);
-                    break;
-                case CLEAR:
-                    paintClear(g2);
-                    break;
-                case ERROR:
-                case WARNING:
-                case SUCCESS:
-                    paintStatus(g2);
-                    break;
-                default:
-                    paintArrow(g2, c);
-                    break;
+                case CALENDAR -> paintCalendar(g2);
+                case CLOCK -> paintClock(g2);
+                case CLEAR -> paintClear(g2);
+                case ERROR, WARNING, SUCCESS -> paintStatus(g2);
+                default -> paintArrow(g2, c);
             }
         } finally {
             g2.dispose();

@@ -138,29 +138,18 @@ public final class SegmentEditor {
     }
 
     private static SegmentType getType(char letter) {
-        switch (letter) {
-            case 'd':
-                return SegmentType.DAY;
-            case 'M':
-                return SegmentType.MONTH;
-            case 'y':
-            case 'u':
-                return SegmentType.YEAR;
-            case 'H':
-                return SegmentType.HOUR_24;
-            case 'h':
-                return SegmentType.HOUR_12;
-            case 'm':
-                return SegmentType.MINUTE;
-            case 's':
-                return SegmentType.SECOND;
-            case 'a':
-                return SegmentType.AM_PM;
-            case 'E':
-                return SegmentType.WEEKDAY;
-            default:
-                throw new IllegalArgumentException("pattern letter '" + letter + "' is not supported");
-        }
+        return switch (letter) {
+            case 'd' -> SegmentType.DAY;
+            case 'M' -> SegmentType.MONTH;
+            case 'y', 'u' -> SegmentType.YEAR;
+            case 'H' -> SegmentType.HOUR_24;
+            case 'h' -> SegmentType.HOUR_12;
+            case 'm' -> SegmentType.MINUTE;
+            case 's' -> SegmentType.SECOND;
+            case 'a' -> SegmentType.AM_PM;
+            case 'E' -> SegmentType.WEEKDAY;
+            default -> throw new IllegalArgumentException("pattern letter '" + letter + "' is not supported");
+        };
     }
 
     public String getPattern() {
@@ -207,37 +196,38 @@ public final class SegmentEditor {
      */
     String getText(Segment segment) {
         switch (segment.getType()) {
-            case LITERAL:
+            case LITERAL -> {
                 return segment.getPattern();
-            case WEEKDAY:
+            }
+            case WEEKDAY -> {
                 LocalDate date = getDate(segment.getGroup());
                 return date != null ? getDayName(segment, date.getDayOfWeek()) : placeholder(segment);
-            case AM_PM:
+            }
+            case AM_PM -> {
                 return segment.isEmpty() ? placeholder(segment) : amPm[segment.getValue()];
-            case MONTH:
+            }
+            case MONTH -> {
                 if (segment.isName()) {
                     // a month that is typed can be 0 for a moment
                     boolean month = segment.getValue() >= 1 && segment.getValue() <= 12;
                     return month ? getMonthName(segment, Month.of(segment.getValue())) : placeholder(segment);
                 }
-                // falls through
-            default:
-                return segment.isEmpty() ? placeholder(segment) : segment.getNumberText();
+            }
+            default -> {
+            }
         }
+        return segment.isEmpty() ? placeholder(segment) : segment.getNumberText();
     }
 
     /**
      * @return true if the segment shows its placeholder and not a value
      */
     boolean isPlaceholder(Segment segment) {
-        switch (segment.getType()) {
-            case LITERAL:
-                return false;
-            case WEEKDAY:
-                return getDate(segment.getGroup()) == null;
-            default:
-                return segment.isEmpty() || (segment.isName() && segment.getValue() == 0);
-        }
+        return switch (segment.getType()) {
+            case LITERAL -> false;
+            case WEEKDAY -> getDate(segment.getGroup()) == null;
+            default -> segment.isEmpty() || (segment.isName() && segment.getValue() == 0);
+        };
     }
 
     private String placeholder(Segment segment) {
@@ -273,20 +263,20 @@ public final class SegmentEditor {
         List<String> texts = new ArrayList<>();
         texts.add(getText(segment));
         switch (segment.getType()) {
-            case LITERAL:
-                break;
-            case WEEKDAY:
+            case LITERAL -> {
+            }
+            case WEEKDAY -> {
                 if (stableWidth) {
                     for (DayOfWeek day : DayOfWeek.values()) {
                         texts.add(getDayName(segment, day));
                     }
                 }
-                break;
-            case AM_PM:
+            }
+            case AM_PM -> {
                 texts.add(amPm[0]);
                 texts.add(amPm[1]);
-                break;
-            default:
+            }
+            default -> {
                 if (segment.isName()) {
                     if (stableWidth) {
                         for (Month month : Month.values()) {
@@ -298,14 +288,10 @@ public final class SegmentEditor {
                     // the widest digit is not the same in every font
                     int digits = Math.max(segment.getDigits(), segment.getPattern().length());
                     for (char digit = '0'; digit <= '9'; digit++) {
-                        StringBuilder text = new StringBuilder();
-                        for (int i = 0; i < digits; i++) {
-                            text.append(digit);
-                        }
-                        texts.add(text.toString());
+                        texts.add(String.valueOf(digit).repeat(digits));
                     }
                 }
-                break;
+            }
         }
         return texts;
     }
@@ -517,26 +503,17 @@ public final class SegmentEditor {
     }
 
     private static int getValue(SegmentType type, LocalDateTime dateTime) {
-        switch (type) {
-            case DAY:
-                return dateTime.getDayOfMonth();
-            case MONTH:
-                return dateTime.getMonthValue();
-            case YEAR:
-                return dateTime.getYear();
-            case HOUR_24:
-                return dateTime.getHour();
-            case HOUR_12:
-                return dateTime.getHour() % 12 == 0 ? 12 : dateTime.getHour() % 12;
-            case MINUTE:
-                return dateTime.getMinute();
-            case SECOND:
-                return dateTime.getSecond();
-            case AM_PM:
-                return dateTime.getHour() < 12 ? 0 : 1;
-            default:
-                return Segment.EMPTY;
-        }
+        return switch (type) {
+            case DAY -> dateTime.getDayOfMonth();
+            case MONTH -> dateTime.getMonthValue();
+            case YEAR -> dateTime.getYear();
+            case HOUR_24 -> dateTime.getHour();
+            case HOUR_12 -> dateTime.getHour() % 12 == 0 ? 12 : dateTime.getHour() % 12;
+            case MINUTE -> dateTime.getMinute();
+            case SECOND -> dateTime.getSecond();
+            case AM_PM -> dateTime.getHour() < 12 ? 0 : 1;
+            default -> Segment.EMPTY;
+        };
     }
 
     /**

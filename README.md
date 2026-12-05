@@ -12,7 +12,7 @@ Website: https://www.swingcraft4j.com
 
 ## Requirements
 
-- Java 8 or later
+- Java 17 or later
 - A FlatLaf look and feel set up before the components are shown
 
 Each module is published on its own. See [Modal](docs/modal.md), [Toast](docs/toast.md) and

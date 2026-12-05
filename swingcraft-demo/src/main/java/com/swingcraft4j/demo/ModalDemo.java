@@ -301,7 +301,7 @@ public class ModalDemo extends JPanel {
         content.add(new JScrollPane(textDescription), "grow,push");
         SimpleModal modal = new SimpleModal(content, "Sample modal", SimpleModal.OptionType.OK_CANCEL, e -> {
             // keep the modal open until the input is valid
-            if (e.getAction() == SimpleModal.OK_OPTION && textName.getText().trim().isEmpty()) {
+            if (e.getAction() == SimpleModal.OK_OPTION && textName.getText().isBlank()) {
                 e.consume();
                 textName.requestFocusInWindow();
             }

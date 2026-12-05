@@ -193,8 +193,8 @@ final class MenuBarBlocker {
 
     private static boolean isMenuKey(MenuElement element, KeyStroke keyStroke) {
         Component component = element.getComponent();
-        if (component instanceof JComponent) {
-            InputMap inputMap = ((JComponent) component).getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        if (component instanceof JComponent c) {
+            InputMap inputMap = c.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
             if (inputMap.get(keyStroke) != null) {
                 return true;
             }
@@ -216,10 +216,10 @@ final class MenuBarBlocker {
         JMenuBar menuBar = rootPane != null ? rootPane.getJMenuBar() : null;
         if (menuBar == null) {
             Window window = SwingUtilities.getWindowAncestor(focusOwner);
-            if (window instanceof JFrame) {
-                menuBar = ((JFrame) window).getJMenuBar();
-            } else if (window instanceof JDialog) {
-                menuBar = ((JDialog) window).getJMenuBar();
+            if (window instanceof JFrame frame) {
+                menuBar = frame.getJMenuBar();
+            } else if (window instanceof JDialog dialog) {
+                menuBar = dialog.getJMenuBar();
             }
         }
         return menuBar;

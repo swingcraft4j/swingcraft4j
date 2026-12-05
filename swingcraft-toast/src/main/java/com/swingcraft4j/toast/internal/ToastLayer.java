@@ -125,7 +125,7 @@ final class ToastLayer extends JComponent implements ToastHost {
      * @return the window of the screen the toasts are shown in, or null if the layer is not in a window
      */
     private Window getOwnerWindow() {
-        return window instanceof Window ? (Window) window : SwingUtilities.getWindowAncestor(window.getRootPane());
+        return window instanceof Window w ? w : SwingUtilities.getWindowAncestor(window.getRootPane());
     }
 
     /**
@@ -481,8 +481,8 @@ final class ToastLayer extends JComponent implements ToastHost {
         if (owner == null) {
             return layerArea;
         }
-        Rectangle ownerArea = owner instanceof JComponent
-                ? ((JComponent) owner).getVisibleRect()
+        Rectangle ownerArea = owner instanceof JComponent c
+                ? c.getVisibleRect()
                 : new Rectangle(0, 0, owner.getWidth(), owner.getHeight());
         Rectangle area = SwingUtilities.convertRectangle(owner, ownerArea, this).intersection(layerArea);
         area.width = Math.max(area.width, 0);

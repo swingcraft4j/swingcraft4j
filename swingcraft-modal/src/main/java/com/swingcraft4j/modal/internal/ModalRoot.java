@@ -88,7 +88,7 @@ final class ModalRoot {
      * @return the window of the screen the modals are shown in, or null if it is not in a window
      */
     Window getOwnerWindow() {
-        return window instanceof Window ? (Window) window : SwingUtilities.getWindowAncestor(window.getRootPane());
+        return window instanceof Window w ? w : SwingUtilities.getWindowAncestor(window.getRootPane());
     }
 
     /**
@@ -219,7 +219,7 @@ final class ModalRoot {
             return;
         }
         // only clicks in the window of this root, and in the windows of its modals, close the modal
-        Window sourceWindow = source instanceof Window ? (Window) source : SwingUtilities.getWindowAncestor(source);
+        Window sourceWindow = source instanceof Window w ? w : SwingUtilities.getWindowAncestor(source);
         if (sourceWindow == null || !isOwnWindow(sourceWindow)) {
             return;
         }
@@ -247,6 +247,6 @@ final class ModalRoot {
         if (sourceWindow == SwingUtilities.getWindowAncestor(layer)) {
             return true;
         }
-        return sourceWindow instanceof ModalWindow && ((ModalWindow) sourceWindow).getRoot() == this;
+        return sourceWindow instanceof ModalWindow modalWindow && modalWindow.getRoot() == this;
     }
 }

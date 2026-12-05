@@ -12,7 +12,7 @@
     <artifactId>swingcraft-demo</artifactId>
 
     <properties>
-        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- the demo is not published, so it is not installed and needs no sources, javadoc and signature -->
         <maven.install.skip>true</maven.install.skip>

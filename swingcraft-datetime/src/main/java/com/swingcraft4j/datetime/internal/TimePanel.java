@@ -102,29 +102,20 @@ public final class TimePanel extends JPanel {
     // true if the key was used
     private boolean handleKey(int code) {
         switch (code) {
-            case KeyEvent.VK_UP:
-                adjust(1);
-                return true;
-            case KeyEvent.VK_DOWN:
-                adjust(-1);
-                return true;
-            case KeyEvent.VK_LEFT:
-            case KeyEvent.VK_RIGHT:
-                showView(!hourView);
-                return true;
-            case KeyEvent.VK_ENTER:
-            case KeyEvent.VK_SPACE:
-                clockSelected();
-                return true;
-            case KeyEvent.VK_A:
-            case KeyEvent.VK_P:
+            case KeyEvent.VK_UP -> adjust(1);
+            case KeyEvent.VK_DOWN -> adjust(-1);
+            case KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT -> showView(!hourView);
+            case KeyEvent.VK_ENTER, KeyEvent.VK_SPACE -> clockSelected();
+            case KeyEvent.VK_A, KeyEvent.VK_P -> {
                 if (!option.isHour24()) {
                     setPm(code == KeyEvent.VK_P);
                 }
-                return true;
-            default:
+            }
+            default -> {
                 return false;
+            }
         }
+        return true;
     }
 
     // the next hour or minute that can be selected, in the direction of the amount. After the last comes

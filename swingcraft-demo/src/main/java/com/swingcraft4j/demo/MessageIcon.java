@@ -55,33 +55,33 @@ class MessageIcon implements Icon {
             g2.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             Path2D path = new Path2D.Float();
             switch (type) {
-                case SUCCESS:
+                case SUCCESS -> {
                     path.moveTo(9.5f, 16.5f);
                     path.lineTo(14, 21);
                     path.lineTo(22.5f, 11.5f);
-                    break;
-                case INFO:
+                }
+                case INFO -> {
                     g2.fill(new Ellipse2D.Float(14.4f, 8.4f, 3.2f, 3.2f));
                     path.moveTo(16, 15);
                     path.lineTo(16, 23);
-                    break;
-                case WARNING:
+                }
+                case WARNING -> {
                     path.moveTo(16, 9);
                     path.lineTo(16, 17);
                     g2.fill(new Ellipse2D.Float(14.4f, 20.4f, 3.2f, 3.2f));
-                    break;
-                case ERROR:
+                }
+                case ERROR -> {
                     path.moveTo(11, 11);
                     path.lineTo(21, 21);
                     path.moveTo(21, 11);
                     path.lineTo(11, 21);
-                    break;
-                default:
+                }
+                default -> {
                     path.moveTo(10, 13);
                     path.lineTo(22, 13);
                     path.moveTo(10, 19);
                     path.lineTo(18, 19);
-                    break;
+                }
             }
             g2.draw(path);
         } finally {

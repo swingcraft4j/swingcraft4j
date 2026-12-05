@@ -44,10 +44,9 @@ public final class DateRange {
         if (this == object) {
             return true;
         }
-        if (!(object instanceof DateRange)) {
+        if (!(object instanceof DateRange range)) {
             return false;
         }
-        DateRange range = (DateRange) object;
         return from.equals(range.from) && to.equals(range.to);
     }
 

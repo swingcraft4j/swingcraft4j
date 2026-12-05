@@ -119,29 +119,29 @@ final class ToastIcon implements Icon {
         g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         Path2D sign = new Path2D.Float();
         switch (type) {
-            case SUCCESS:
+            case SUCCESS -> {
                 sign.moveTo(5, 9.3f);
                 sign.lineTo(7.8f, 12);
                 sign.lineTo(13, 6.5f);
-                break;
-            case INFO:
+            }
+            case INFO -> {
                 sign.moveTo(9, 8.5f);
                 sign.lineTo(9, 13);
                 sign.moveTo(9, 5.2f);
                 sign.lineTo(9, 5.3f);
-                break;
-            case WARNING:
+            }
+            case WARNING -> {
                 sign.moveTo(9, 7);
                 sign.lineTo(9, 11);
                 sign.moveTo(9, 13.8f);
                 sign.lineTo(9, 13.9f);
-                break;
-            default:
+            }
+            default -> {
                 sign.moveTo(6, 6);
                 sign.lineTo(12, 12);
                 sign.moveTo(12, 6);
                 sign.lineTo(6, 12);
-                break;
+            }
         }
         g.draw(sign);
     }

@@ -19,12 +19,11 @@
     <properties>
         <!-- the version of all the modules, the only place to change it -->
         <revision>1.0.0-SNAPSHOT</revision>
-        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <flatlaf.version>3.7.2</flatlaf.version>
+        <flatlaf.version>3.8</flatlaf.version>
         <flatlaf-fonts-roboto.version>2.137</flatlaf-fonts-roboto.version>
-        <!-- 5.3 is the last version that runs on Java 8 -->
-        <miglayout.version>5.3</miglayout.version>
+        <miglayout.version>11.4.2</miglayout.version>
     </properties>
 
     <name>SwingCraft4j</name>

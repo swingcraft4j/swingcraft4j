@@ -59,28 +59,24 @@ final class ToastBorder extends AbstractBorder {
         boolean ltr = c.getComponentOrientation().isLeftToRight();
         int line = UIScale.scale(style.getLineSize());
         switch (style.getBorderType()) {
-            case LEADING_LINE:
+            case LEADING_LINE -> {
                 if (ltr) {
                     insets.left += line;
                 } else {
                     insets.right += line;
                 }
-                break;
-            case TRAILING_LINE:
+            }
+            case TRAILING_LINE -> {
                 if (ltr) {
                     insets.right += line;
                 } else {
                     insets.left += line;
                 }
-                break;
-            case TOP_LINE:
-                insets.top += line;
-                break;
-            case BOTTOM_LINE:
-                insets.bottom += line;
-                break;
-            default:
-                break;
+            }
+            case TOP_LINE -> insets.top += line;
+            case BOTTOM_LINE -> insets.bottom += line;
+            default -> {
+            }
         }
         return insets;
     }
